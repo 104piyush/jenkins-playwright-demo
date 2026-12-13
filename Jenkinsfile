@@ -4,8 +4,13 @@ pipeline {
     stages {
         stage('Check Python') {
             steps {
-                bat 'python --version'
-                bat 'python -m pip --version'
+                bat '''
+                    echo Checking Python
+                    echo %PATH%
+                    where python
+                    python --version
+                    python -m pip --version
+                '''
             }
         }
 
