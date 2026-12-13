@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        allure 'Allure'
+    }
+    
     stages {
         stage('Check Python') {
             steps {
