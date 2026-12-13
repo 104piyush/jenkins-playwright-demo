@@ -31,7 +31,9 @@ pipeline {
 
         stage('Run UI Tests') {
             steps {
-                bat 'python -m pytest -v --browser chromium --html=report.html --self-contained-html'
+                bat '''
+                    python -m pytest -v --browser chromium --alluredir=allure-results --html=report.html --self-contained-html
+                '''
             }
         }
     }
