@@ -5,8 +5,7 @@ pipeline {
         stage('Check Python') {
             steps {
                 bat '''
-                    echo Checking Python
-                    echo %PATH%
+                     echo %PYTHON_HOME%
                     where python
                     python --version
                     python -m pip --version
