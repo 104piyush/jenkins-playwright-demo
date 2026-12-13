@@ -1,0 +1,36 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Check Python') {
+            steps {
+                bat 'python --version'
+                bat 'python -m pip --version'
+            }
+        }
+
+        stage('Install Dependencies') {
+            steps {
+                bat 'python -m pip install -r requirements.txt'
+            }
+        }
+
+        stage('Install Playwright Browser') {
+            steps {
+                bat 'python -m playwright install chromium'
+            }
+        }
+
+        stage('Run UI Tests') {
+            steps {
+                bat 'python -m pytest -v --browser chromium --html=report.html --self-contained-html'
+            }
+        }
+    }
+
+    post {
+        always {
+            archiveArtifacts artifacts: 'report.html', allowEmptyArchive: true
+        }
+    }
+}
